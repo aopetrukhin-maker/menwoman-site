@@ -2,13 +2,13 @@ export function FestivalDating() {
   return <section className="section city-dating primary-section" id="dating">
     <div className="container dating-introduction">
       <div>
-        <h2>Знакомства по желанию</h2>
-        <p className="city-lead">Приходите самостоятельно или вдвоём. Система браслетов помогает понять, кто открыт к разговору, дружеским, романтическим или деловым знакомствам.</p>
+        <h2>Браслет подскажет, к кому можно подойти</h2>
+        <p className="city-lead">Браслеты помогают гостям показать, открыты ли они к новым знакомствам. Это удобно и тем, кто приходит один, и тем, кто приходит в паре. Знакомства могут быть дружескими, романтическими и деловыми.</p>
         <div className="bracelet-meaning">
           <article><span className="bracelet-dot green" aria-hidden="true" /><div><h3>Зелёный</h3><p>Я открыт к общению. Можно подойти и познакомиться.</p></div></article>
           <article><span className="bracelet-dot red" aria-hidden="true" /><div><h3>Красный</h3><p>Сегодня хочу провести вечер без новых знакомств.</p></div></article>
         </div>
-        <p className="city-fine-print">Выбирайте цвет по настроению. С любым браслетом можно слушать выступления и проводить вечер в своём кругу.</p>
+        <p className="city-fine-print">Выбирайте цвет по настроению. Для участия в программе знакомиться необязательно.</p>
       </div>
       <figure><img src="/visuals/bracelets-red-green.webp" alt="Зелёный и красный браслеты фестиваля" width="1200" height="900" loading="lazy" /></figure>
     </div>

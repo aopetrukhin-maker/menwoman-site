@@ -3,15 +3,18 @@ export type TicketTier = "start" | "reload" | "vip";
 export const ticketNames = { start: "Старт", reload: "Резиденция", vip: "VIP" } as const;
 export const giftNominals = { reload: 50000, vip: 100000 } as const;
 
-export const ticketPrices: Record<TicketTier, number> = { start: 900, reload: 2320, vip: 4149 };
-export const pairPrices: Record<TicketTier, number> = { start: 1260, reload: 3250, vip: 5810 };
+export const ticketPrices: Record<TicketTier, number> = { start: 1260, reload: 2130, vip: 4731 };
+export const pairPrices: Record<TicketTier, number> = { start: 1764, reload: 2982, vip: 6623 };
+export const ticketPriceIncreasePercent = 30;
+export const ticketPriceIncreaseAt = "2026-12-01T02:12:00+03:00";
+export const increasedTicketPrice = (price: number) => Math.round(price * (100 + ticketPriceIncreasePercent) / 100);
 export const formatPrice = (price: number) => `${new Intl.NumberFormat("ru-RU").format(price)}\u00a0₽`;
 
 export const tickets = [
   {
     name: ticketNames.start,
     tier: "start" as TicketTier,
-    price: "900 ₽",
+    price: formatPrice(ticketPrices.start),
     note: "Количество билетов по этой цене ограничено",
     visualLabel: "Входит в стоимость",
     visualValue: "Полный день",
@@ -36,7 +39,7 @@ export const tickets = [
   {
     name: ticketNames.reload,
     tier: "reload" as TicketTier,
-    price: "2 320 ₽",
+    price: formatPrice(ticketPrices.reload),
     note: "Самый выгодный тариф",
     visualLabel: "Всё включено + бонусы",
     visualValue: formatPrice(giftNominals.reload),
@@ -69,7 +72,7 @@ export const tickets = [
   {
     name: ticketNames.vip,
     tier: "vip" as TicketTier,
-    price: "4 149 ₽",
+    price: formatPrice(ticketPrices.vip),
     note: "Количество мест строго ограничено",
     visualLabel: "Максимум включено + бонусы",
     visualValue: "до 100 000 ₽",

@@ -209,7 +209,7 @@ export default function GiftsPage() {
     const testRecord = SHARED_TEST_ACCESS[normalizedEmail];
     const key = testRecord ? "" : await hashEmail(normalizedEmail);
     const record = testRecord || (access as Record<string, AccessRecord>)[key];
-    if (!record) { setError("Эта почта не найдена среди билетов «Перезагрузка» и VIP. Проверьте адрес, указанный при покупке."); return; }
+    if (!record) { setError("Эта почта не найдена среди билетов «Резиденция» и VIP. Проверьте адрес, указанный при покупке."); return; }
     if (!testRecord) {
       // Служебная статистика не должна блокировать доступ к уже оплаченным подаркам.
       void trackActivity({ event:"opened", email:normalizedEmail, emailHash:key, tier:record.tier, sets:record.sets }).catch(() => undefined);
@@ -273,8 +273,8 @@ export default function GiftsPage() {
     <a className={styles.back} href="/">← Вернуться на сайт</a>
     <p className={styles.eyebrow}>ПОДАРОЧНЫЙ ФОНД ФЕСТИВАЛЯ</p>
     <h1>Соберите свой набор подарков</h1>
-    <p className={styles.lead}>Каталог открыт владельцам билетов «Перезагрузка» и VIP. Тариф и доступный лимит определятся автоматически по почте из заказа.</p>
-    <div className={styles.limits}><span>Перезагрузка <b>до 50 000 ₽</b></span><span>VIP <b>до 100 000 ₽</b></span></div>
+    <p className={styles.lead}>Каталог открыт владельцам билетов «Резиденция» и VIP. Тариф и доступный лимит определятся автоматически по почте из заказа.</p>
+    <div className={styles.limits}><span>Резиденция <b>до 50 000 ₽</b></span><span>VIP <b>до 100 000 ₽</b></span></div>
     <form onSubmit={login} className={styles.form} noValidate><label htmlFor="gift-email">Почта, указанная при покупке билета</label><div><input id="gift-email" type="email" inputMode="email" autoCapitalize="none" autoCorrect="off" spellCheck={false} required value={email} onChange={(e)=>{setEmail(e.target.value);setError("");}} placeholder="name@example.com"/><button type="submit" disabled={!emailReady} style={emailReady ? undefined : {background:"#d9cec7",color:"#776c66",cursor:"not-allowed",opacity:.78}}>Открыть каталог</button></div></form>
     {error && <p className={styles.error}>{error}</p>}
     <p className={styles.note}>Если билет был «для двоих», откроются два отдельных набора с полным лимитом для каждого участника. По вопросам доступа: <a href="https://t.me/redheadlitle">@redheadlitle</a>.</p>
@@ -291,7 +291,7 @@ export default function GiftsPage() {
   </section></main>;
 
   return <main className={styles.page}>
-    <header className={styles.header}><div><p className={styles.eyebrow}>ВАШ ПОДАРОЧНЫЙ ФОНД</p><h1>Каталог подарков</h1><p>{person.tier === "vip" ? "Тариф VIP" : "Тариф «Перезагрузка»"}{person.sets > 1 ? ` · ${person.sets} набора` : ""}</p></div><a href="/">На главную</a></header>
+    <header className={styles.header}><div><p className={styles.eyebrow}>ВАШ ПОДАРОЧНЫЙ ФОНД</p><h1>Каталог подарков</h1><p>{person.tier === "vip" ? "Тариф VIP" : "Тариф «Резиденция»"}{person.sets > 1 ? ` · ${person.sets} набора` : ""}</p></div><a href="/">На главную</a></header>
     {person.sets > 1 && <div className={styles.setTabs}>{carts.map((setCart,index)=><button key={index} className={index === activeSet ? styles.setTabActive : styles.setTab} onClick={()=>{setActiveSet(index);setError("");}}><span>Участник {index + 1}</span><b>{money(setTotal(setCart))} из {money(budget)}</b></button>)}</div>}
     <div className={styles.budget}><div><span>Выбрано</span><b>{money(total)}</b></div><div><span>Доступно</span><b>{money(budget - total)}</b></div><div className={styles.bar}><i style={{width:`${Math.min(100,total/budget*100)}%`}}/></div></div>
     <div className={styles.tools}><input value={filter} onChange={(e)=>setFilter(e.target.value)} placeholder="Найти подарок или партнёра"/><span>{visible.length} подарков</span></div>

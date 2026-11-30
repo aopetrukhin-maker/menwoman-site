@@ -6,6 +6,7 @@ import FestivalApartment from "./FestivalApartment";
 import FestivalGuestMarquee from "./FestivalGuestMarquee";
 import FestivalVenue from "./FestivalVenue";
 import FestivalProgramme from "./FestivalProgramme";
+import FestivalFormat from "./FestivalFormat";
 import SpeakerConsultationForm from "./SpeakerConsultationForm";
 import FestivalExhibition, { FestivalConsultations } from "./FestivalSections";
 import { FestivalDating, FestivalPartners } from "./FestivalAtmosphere";
@@ -19,10 +20,11 @@ import "./festival-upgrades.css";
 import "./festival-gifts.css";
 import "./festival-recruitment.css";
 import "./review.css";
+import "./audience-preview.css";
 import FestivalPricing from "./FestivalPricing";
 import FestivalGifts from "./FestivalGifts";
-import { formatPrice, giftNominals } from "./ticket-tariffs";
 import { festivalEvent as event } from "./festival-event";
+import { formatPrice, giftNominals } from "./ticket-tariffs";
 
 const telegramUrl = "https://t.me/redheadlitle";
 
@@ -110,25 +112,36 @@ export default function Home() {
   };
 
   return (
-    <main className="page-restructured city-edition luxury-edition">
+    <main className="page-restructured city-edition luxury-edition audience-edition">
       <nav className="floating-nav" aria-label="Навигация по странице">
         <a className="nav-brand" href="#">
           <strong>МЖ</strong>
           <span>{event.dateLabel}</span>
         </a>
-        <div className="nav-links"><a href="#program">Программа</a><a href="#consultations">Консультации</a><a href="#logistics">Площадка</a></div>
+        <div className="nav-links"><a href="#program">Программа</a><a href="#festival-format">Формат</a><a href="#consultations">Консультации</a><a href="#logistics">Площадка</a></div>
         <a className="nav-gift-cta" href="#bonuses"><span>Подарки</span><strong>до {formatPrice(giftNominals.vip)}</strong></a>
         <a className="nav-bonus-cta" href="#pricing">Билеты</a>
-        <details className="mobile-nav"><summary>Меню</summary><div>{[["program","Программа"],["dating","Браслеты и знакомства"],["consultations","Консультации"],["expo","Выставка"],["logistics","Площадка"],["pricing","Билеты"],["bonuses","Подарки от партнёров"]].map(([id,label]) => <a key={id} href={`#${id}`} onClick={e => e.currentTarget.closest("details")?.removeAttribute("open")}>{label}</a>)}</div></details>
+        <details className="mobile-nav"><summary>Меню</summary><div>{[["program","Программа"],["festival-format","Формат фестиваля"],["dating","Браслеты и знакомства"],["consultations","Консультации"],["expo","Выставка"],["logistics","Площадка"],["pricing","Билеты"],["bonuses","Подарки от партнёров"],["guest-stories","Отзывы гостей"]].map(([id,label]) => <a key={id} href={`#${id}`} onClick={e => e.currentTarget.closest("details")?.removeAttribute("open")}>{label}</a>)}</div></details>
       </nav>
       <FestivalHero />
-      <p className="container review-pair-invite">Приходите вдвоём ради вашего совместного вечера: выступлений о близости, отношениях и семье. Можно слушать, обсуждать важное для вашей пары и проводить время вместе. Новые знакомства необязательны.</p>
-      <FestivalProgramme onSelect={openProfile} onConsultation={openConsultation} />
+      <section className="audience-paths" aria-label="Кому подойдёт фестиваль">
+        <div className="container audience-paths-grid">
+          <article><h2>Если вы в паре</h2><p>Проведите вечер вдвоём. Послушайте выступления о близости и отношениях, а затем обсудите то, что важно для вас обоих.</p></article>
+          <article><h2>Если хочется новых знакомств</h2><p>Приходите самостоятельно, с другом или подругой. Можно встретить интересных людей или просто провести вечер за разговорами и выступлениями.</p></article>
+        </div>
+      </section>
       <FestivalDating />
+      <FestivalProgramme onSelect={openProfile} onConsultation={openConsultation} />
+      <FestivalFormat />
       <FestivalConsultations onSelect={openProfile} onConsultation={openConsultation} />
       <FestivalExhibition onSelect={openProfile} />
       <FestivalVenue />
-      <p className="container review-note" id="afterparty">После программы можно остаться на музыку и пообщаться у бара.</p>
+      <section className="festival-afterparty" id="afterparty" aria-labelledby="festival-afterparty-title">
+        <div className="container">
+          <h2 id="festival-afterparty-title">После выступлений — к бару</h2>
+          <p>Останьтесь на музыку. Обсудите услышанное, продолжите знакомство или просто проведите вечер со своими.</p>
+        </div>
+      </section>
       <FestivalPricing />
       <FestivalGifts />
       <section className="container review-block" id="questions"><h2>Частые вопросы</h2>
@@ -138,7 +151,14 @@ export default function Home() {
         <p><a className="primary-button" href="#pricing">Выбрать билет</a></p>
       </section>
       <FestivalPartners partners={partners} />
-      <section className="container review-block" id="guest-stories" aria-labelledby="guest-stories-title">
+      <section className="container review-block" id="guest-stories" aria-labelledby="guest-reviews-title">
+        <div className="audience-guest-reviews">
+          <div>
+            <h2 id="guest-reviews-title">Отзывы гостей</h2>
+            <p>Каким запомнился фестиваль 22 августа. Впечатления участников в видео из канала МЖ.</p>
+          </div>
+          <a href="https://t.me/menwomenspb/242" target="_blank" rel="noreferrer">Смотреть отзывы</a>
+        </div>
         <FestivalGuestMarquee />
       </section>
       <details className="review-doors">

@@ -21,7 +21,7 @@ export default function FestivalProgramme({ onSelect, onConsultation }: { onSele
   const results = speakers.filter(speaker => !names || names.includes(speaker.name)).sort((a, b) => order.indexOf(a.name) - order.indexOf(b.name));
   return <section className="section programme-section primary-section" id="program"><div className="container" id="speakers">
     <div className="section-heading conversion-section-heading">
-      <div><h2>Программа и спикеры</h2><p>Выступления и прожарки в формате живых разборов. В программе обсуждаем близость, отношения в паре и знакомства.</p></div>
+      <div><h2>Программа и спикеры</h2><p>Выступления и разборы ситуаций из жизни: о близости, отношениях в паре и знакомствах.</p></div>
     </div>
     <div className="review-filters" role="group" aria-label="Темы выступлений">{categories.map(({ label }, index) =>
       <button type="button" key={label} aria-pressed={category === index} onClick={() => setCategory(index)}>{label}</button>)}</div>
