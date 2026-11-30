@@ -7,9 +7,10 @@ import FestivalGuestMarquee from "./FestivalGuestMarquee";
 import FestivalVenue from "./FestivalVenue";
 import FestivalProgramme from "./FestivalProgramme";
 import FestivalFormat from "./FestivalFormat";
+import FestivalSchedule from "./FestivalSchedule";
 import SpeakerConsultationForm from "./SpeakerConsultationForm";
 import FestivalExhibition, { FestivalConsultations } from "./FestivalSections";
-import { FestivalDating, FestivalPartners } from "./FestivalAtmosphere";
+import { FestivalAfterparty, FestivalDating, FestivalPartners } from "./FestivalAtmosphere";
 import { consultations } from "./festival-content";
 import { type FestivalParticipant } from "./festival-participants";
 import "./festival-conversion.css";
@@ -118,10 +119,10 @@ export default function Home() {
           <strong>МЖ</strong>
           <span>{event.dateLabel}</span>
         </a>
-        <div className="nav-links"><a href="#program">Программа</a><a href="#festival-format">Формат</a><a href="#consultations">Консультации</a><a href="#logistics">Площадка</a></div>
+        <div className="nav-links"><a href="#program">Спикеры</a><a href="#schedule">Расписание</a><a href="#festival-format">Формат</a><a href="#consultations">Консультации</a><a href="#logistics">Площадка</a></div>
         <a className="nav-gift-cta" href="#bonuses"><span>Подарки</span><strong>до {formatPrice(giftNominals.vip)}</strong></a>
         <a className="nav-bonus-cta" href="#pricing">Билеты</a>
-        <details className="mobile-nav"><summary>Меню</summary><div>{[["program","Программа"],["festival-format","Формат фестиваля"],["dating","Браслеты и знакомства"],["consultations","Консультации"],["expo","Выставка"],["logistics","Площадка"],["pricing","Билеты"],["bonuses","Подарки от партнёров"],["guest-stories","Отзывы гостей"]].map(([id,label]) => <a key={id} href={`#${id}`} onClick={e => e.currentTarget.closest("details")?.removeAttribute("open")}>{label}</a>)}</div></details>
+        <details className="mobile-nav"><summary>Меню</summary><div>{[["program","Программа и спикеры"],["schedule","Расписание вечера"],["festival-format","Формат фестиваля"],["dating","Браслеты и знакомства"],["consultations","Консультации"],["expo","Выставка"],["logistics","Площадка"],["afterparty","Вечеринка нулевых"],["pricing","Билеты"],["bonuses","Подарки от партнёров"],["guest-stories","Отзывы гостей"]].map(([id,label]) => <a key={id} href={`#${id}`} onClick={e => e.currentTarget.closest("details")?.removeAttribute("open")}>{label}</a>)}</div></details>
       </nav>
       <FestivalHero />
       <section className="audience-paths" aria-label="Кому подойдёт фестиваль">
@@ -133,15 +134,11 @@ export default function Home() {
       <FestivalDating />
       <FestivalProgramme onSelect={openProfile} onConsultation={openConsultation} />
       <FestivalFormat />
+      <FestivalSchedule />
       <FestivalConsultations onSelect={openProfile} onConsultation={openConsultation} />
       <FestivalExhibition onSelect={openProfile} />
       <FestivalVenue />
-      <section className="festival-afterparty" id="afterparty" aria-labelledby="festival-afterparty-title">
-        <div className="container">
-          <h2 id="festival-afterparty-title">После выступлений — к бару</h2>
-          <p>Останьтесь на музыку. Обсудите услышанное, продолжите знакомство или просто проведите вечер со своими.</p>
-        </div>
-      </section>
+      <FestivalAfterparty />
       <FestivalPricing />
       <FestivalGifts />
       <section className="container review-block" id="questions"><h2>Частые вопросы</h2>

@@ -1,0 +1,239 @@
+.festival-schedule,
+.festival-afterparty {
+  padding-block: clamp(3rem, 7vw, 6.5rem);
+  scroll-margin-top: 100px;
+}
+
+.festival-schedule {
+  --schedule-ink: #342338;
+  --schedule-accent: #733955;
+  color: var(--schedule-ink);
+  background: #f1e8f3;
+}
+
+.festival-schedule-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.65fr);
+  align-items: start;
+  gap: clamp(1.5rem, 4vw, 4rem);
+}
+
+.festival-schedule h2,
+.festival-afterparty h2 {
+  margin: .15em 0 .2em;
+  color: inherit;
+  font: 700 clamp(2.6rem, 6vw, 5.1rem)/1 var(--font-display), Georgia, serif;
+  letter-spacing: -.025em;
+}
+
+.festival-schedule p,
+.festival-afterparty p {
+  margin: 0;
+  line-height: 1.6;
+}
+
+.festival-schedule-intro > p:first-child,
+.festival-schedule-time {
+  color: var(--schedule-accent);
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.festival-schedule-chapters {
+  display: grid;
+  gap: .55rem;
+}
+
+.festival-schedule-chapters details,
+.festival-schedule-party {
+  border: 1px solid #cfb9d1;
+  border-radius: .65rem;
+  background: #fffafd;
+}
+
+.festival-schedule-chapters summary,
+.festival-schedule-party,
+.festival-schedule-chapters li {
+  display: grid;
+  grid-template-columns: 6.8rem minmax(0, 1fr) 1.15rem;
+  align-items: baseline;
+  gap: .55rem;
+  padding: .85rem 1rem;
+}
+
+.festival-schedule-chapters summary {
+  cursor: pointer;
+  list-style: none;
+}
+
+.festival-schedule-chapters summary::-webkit-details-marker {
+  display: none;
+}
+
+.festival-schedule-chapters summary::after {
+  content: "";
+  justify-self: center;
+  width: .48rem;
+  height: .48rem;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+}
+
+.festival-schedule-chapters details[open] > summary::after {
+  transform: rotate(225deg);
+}
+
+.festival-schedule-chapters summary:hover,
+.festival-schedule-chapters summary:focus-visible {
+  color: var(--schedule-accent);
+}
+
+.festival-schedule-chapters ul,
+.festival-afterparty-moments {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.festival-schedule-chapters li {
+  grid-template-columns: 6.8rem minmax(0, 1fr);
+  border-top: 1px solid #eadfeb;
+}
+
+.festival-schedule-chapters li p {
+  margin-top: .2rem;
+}
+
+.festival-schedule-time {
+  font-size: .875rem;
+}
+
+.festival-schedule-party {
+  grid-template-columns: 6.8rem minmax(0, 1fr);
+  color: #fff8f1;
+  background: #862c4d;
+  text-decoration: none;
+}
+
+.festival-schedule-party .festival-schedule-time {
+  color: #ffd5e2;
+}
+
+.festival-schedule-party:hover,
+.festival-schedule-party:focus-visible {
+  background: #6c2040;
+}
+
+.festival-schedule .festival-schedule-note {
+  margin-top: 1rem;
+  font-size: .88rem;
+}
+
+.festival-schedule-note a {
+  color: var(--schedule-accent);
+  text-decoration: underline;
+  text-underline-offset: .16em;
+}
+
+#program .programme-timing a {
+  color: var(--audience-wine);
+  font-weight: 750;
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
+
+.festival-afterparty {
+  color: #351b32;
+  background: radial-gradient(ellipse at 80% 8%, #ffd17b, transparent 64%), #f9a8bc;
+}
+
+.festival-afterparty-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(4rem, 18%);
+  align-items: center;
+  gap: 1rem;
+}
+
+.festival-afterparty .festival-afterparty-time {
+  color: #752248;
+  font-weight: 800;
+}
+
+.festival-afterparty h2 em {
+  color: #8f2152;
+}
+
+.festival-afterparty-disc {
+  width: 100%;
+  max-width: 11rem;
+  aspect-ratio: 1;
+  justify-self: end;
+  border: 1px solid #882455;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, #ffcf89 0 4%, #963661 4.5% 9%, #eea4bc 9.5% 23%, transparent 24%),
+    repeating-radial-gradient(circle, #ffffff36 0 1px, transparent 2px 7px),
+    conic-gradient(from -25deg, #64204f, #e56c97, #9d3468, #f4a8bf, #64204f);
+  box-shadow: .35rem .45rem 0 #80295635, .45rem .85rem 1.4rem #70244629;
+}
+
+.festival-afterparty-moments {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .65rem;
+  margin-top: clamp(1.35rem, 3vw, 2.4rem);
+}
+
+.festival-afterparty-moments li {
+  padding: clamp(.9rem, 2.2vw, 1.45rem);
+  border: 1px solid #c78098;
+  border-radius: .7rem;
+  background: #fff2e6;
+}
+
+.festival-afterparty-moments strong {
+  display: block;
+  margin-bottom: .25em;
+  color: #722347;
+  font-size: clamp(1.04rem, 2vw, 1.28rem);
+}
+
+.festival-afterparty-cta {
+  display: inline-flex;
+  align-items: center;
+  min-height: 46px;
+  margin-top: 1.15rem;
+  padding: .55em 1em;
+  border-radius: .4rem;
+  color: #fff8f1;
+  background: #702347;
+  font-weight: 750;
+}
+
+.festival-afterparty-cta:hover,
+.festival-afterparty-cta:focus-visible {
+  background: #552035;
+}
+
+@media (max-width: 740px) {
+  .festival-schedule-layout,
+  .festival-afterparty-moments {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 420px) {
+  .festival-schedule-chapters summary,
+  .festival-schedule-party,
+  .festival-schedule-chapters li {
+    padding-inline: .75rem;
+  }
+  .festival-afterparty-header {
+    grid-template-columns: 1fr;
+  }
+  .festival-afterparty-disc {
+    display: none;
+  }
+}

@@ -1,10 +1,10 @@
-import { festivalEvent as event } from "./festival-event";
+import { afterpartyTime, festivalEvent as event } from "./festival-event";
 
 const waysToSpendTheEvening = [
   { href: "#program", title: "Послушать психологов", detail: "Живые выступления о близости, конфликтах и новых отношениях." },
   { href: "#consultations", title: "Разобрать свой вопрос", detail: "Запросите бесплатную личную консультацию с психологом. Места ограничены." },
   { href: "#expo", title: "Заглянуть на выставку", detail: "Примеряйте, пробуйте и знакомьтесь с авторами и брендами." },
-  { href: "#afterparty", title: "Встретиться у бара", detail: "Оставайтесь на музыку и разговоры после выступлений." },
+  { href: "#afterparty", title: "Танцевать под хиты нулевых", detail: `Вечеринка с диджеем после выступлений · ${afterpartyTime}.` },
 ] as const;
 
 export default function FestivalFormat() {

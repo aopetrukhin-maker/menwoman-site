@@ -1,3 +1,5 @@
+import { afterpartyTime } from "./festival-event";
+
 export function FestivalDating() {
   return <section className="section city-dating primary-section" id="dating">
     <div className="container dating-introduction">
@@ -18,7 +20,26 @@ export function FestivalBar() {
   return <section className="section city-bar primary-section" id="bar"><div className="container atmosphere-layout"><div className="bar-mark" aria-hidden="true"><svg viewBox="0 0 200 220"><path d="M30 35h140L100 115 30 35Zm70 80v70m-40 0h80M140 25l15-20"/><circle cx="123" cy="56" r="11"/></svg><span>МЖ · БАР</span></div><div><p className="section-label">Бар</p><h2>Разговоры<br /><span>продолжаются у бара</span></h2><p className="city-lead">Сделайте паузу между выступлениями, выберите напиток и продолжите разговор. На площадке работает бар с барменом.</p></div></div></section>;
 }
 export function FestivalAfterparty() {
-  return <section className="section city-afterparty primary-section" id="afterparty"><div className="party-orbits" aria-hidden="true"><i/><i/><i/></div><div className="container"><p className="section-label">Афтепати</p><h2>Ближе к ночи<br /><em>меняем ритм.</em></h2><div className="party-description"><p>После программы — музыка, танцы и свободное общение. Оставайтесь до полуночи.</p><span>Фестиваль до 00:00</span></div></div></section>;
+  return (
+    <section className="festival-afterparty" id="afterparty" aria-labelledby="festival-afterparty-title">
+      <div className="container">
+        <div className="festival-afterparty-header">
+          <div>
+            <p className="festival-afterparty-time">Афтепати · {afterpartyTime}</p>
+            <h2 id="festival-afterparty-title">Вечеринка <em>нулевых</em></h2>
+            <p>После выступлений диджей включает хиты 2000-х. Оставайтесь танцевать до полуночи.</p>
+          </div>
+          <div className="festival-afterparty-disc" aria-hidden="true" />
+        </div>
+        <ul className="festival-afterparty-moments">
+          <li><strong>МакSим</strong><p>Поём хором прямо на танцполе.</p></li>
+          <li><strong>Relax, Take It Easy</strong><p>Танцуем под хит нулевых.</p></li>
+          <li><strong>Мистер Кредо</strong><p>Белый танец. Можно пригласить человека, с которым вы только что познакомились.</p></li>
+        </ul>
+        <a className="festival-afterparty-cta" href="#pricing">Выбрать билет</a>
+      </div>
+    </section>
+  );
 }
 export function FestivalPartners({ partners }: { partners: { name: string; image: string }[] }) {
   return (

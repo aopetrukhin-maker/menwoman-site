@@ -36,6 +36,6 @@ export default function FestivalProgramme({ onSelect, onConsultation }: { onSele
         <button className="consultation-request-button" type="button" aria-describedby="programme-consultation-note" onClick={event => onConsultation(speaker.name, event.currentTarget)}>Оставить запрос на консультацию</button>
       </div>
     </article>)}</FestivalCarousel>
-    <p className="city-fine-print programme-timing">Время выступлений объявим отдельно.</p>
+    <p className="city-fine-print programme-timing"><a href="#schedule">Посмотреть время выступлений и расписание вечера</a></p>
   </div></section>;
 }
