@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { festivalEvent } from "./festival-event";
 import {
   formatPrice,
   giftNominals,
@@ -134,7 +135,7 @@ export default function FestivalPricing() {
                     {tier === "vip" && <li><a href="#bonuses">Подарочная корзина до {formatPrice(giftNominals.vip)}</a></li>}
                   </ul>
                 </div>
-                <p className="ticket-purchase-note" id={`qtickets-${tier}`}>Покупка откроется на Qtickets. Выберите тариф и формат, а перед оплатой проверьте итоговую цену.</p>
+                <p className="ticket-purchase-note" id={`qtickets-${tier}`}>Перед оплатой в Qtickets проверьте дату ({festivalEvent.dateLabel}), тариф, формат и цену. Если указана другая дата, <a href="https://t.me/redheadlitle" target="_blank" rel="noreferrer">напишите организатору</a>.</p>
                 <a href="https://qtickets.ru/event/275542" target="_blank" rel="noreferrer" aria-describedby={`qtickets-${tier}`} data-tier={tier} data-format={purchaseFormat} data-cta-location={`tariff-${tier}`}>Купить билет</a>
               </article>
             );
